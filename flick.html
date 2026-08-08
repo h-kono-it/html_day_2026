@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8">
+  <title>Flick</title>
+  <style>
+    body {
+      font-family: system-ui, "Hiragino Sans", sans-serif;
+      padding: 20px;
+    }
+
+    table { border-spacing: 6px; }
+
+    /* キー本体 */
+    select {
+      appearance: base-select;
+      width: 64px;
+      height: 64px;
+      border: 1px solid #999;
+      border-radius: 8px;
+      background: #f4f4f4;
+      font: inherit;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    select::picker-icon { display: none; }
+
+    selectedcontent {
+      display: grid;
+      place-items: center;
+    }
+
+    /* 候補パネル */
+    select::picker(select) {
+      appearance: base-select;
+      border: 1px solid #999;
+      border-radius: 8px;
+      background: #fff;
+      padding: 4px;
+    }
+
+    /* display は :popover-open を付けないと開きっぱなしになる */
+    select::picker(select):popover-open {
+      display: grid;
+      grid-template-areas:
+        ".    up     ."
+        "left center right"
+        ".    down   .";
+      gap: 4px;
+    }
+
+    option {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      background: #eee;
+      font-size: 20px;
+    }
+
+    option:hover { background: #d8e4ff; }
+    option::checkmark { display: none; }
+
+    /* キー表示専用のダミー。候補としては出さない。
+       これが選ばれている状態を「未入力」の基準にすることで、
+       同じ文字を続けて選んでも change / click が必ず飛ぶ */
+    option.key { display: none; }
+
+    /* や行の配置合わせに置いた空 option。升目は残したいので visibility で消す */
+    option:empty { visibility: hidden; pointer-events: none; }
+
+    /* option の並び順がそのままフリックの向きになる（あ→い→う→え→お） */
+    option:nth-of-type(1) { grid-area: center; }
+    option:nth-of-type(2) { grid-area: left; }
+    option:nth-of-type(3) { grid-area: up; }
+    option:nth-of-type(4) { grid-area: right; }
+    option:nth-of-type(5) { grid-area: down; }
+  </style>
+</head>
+
+<body>
+  <h1>Flick入力</h1>
+  <textarea id="flick" rows="10" cols="40"></textarea>
+  <table>
+    <tbody>
+      <tr>
+        <td>
+          <select name="flick-1">
+            <button>
+              <selectedcontent>あ</selectedcontent>
+            </button>
+            <option value="あ">あ</option>
+            <option value="い">い</option>
+            <option value="う">う</option>
+            <option value="え">え</option>
+            <option value="お">お</option>
+            <option value="" class="key" selected>あ</option>
+          </select>
+        </td>
+        <td>
+          <select name="flick-2">
+            <button>
+              <selectedcontent>か</selectedcontent>
+            </button>
+            <option value="か">か</option>
+            <option value="き">き</option>
+            <option value="く">く</option>
+            <option value="け">け</option>
+            <option value="こ">こ</option>
+            <option value="" class="key" selected>か</option>
+          </select>
+        </td>
+        <td>
+          <select name="flick-3">
+            <button>
+              <selectedcontent>さ</selectedcontent>
+            </button>
+            <option value="さ">さ</option>
+            <option value="し">し</option>
+            <option value="す">す</option>
+            <option value="せ">せ</option>
+            <option value="そ">そ</option>
+            <option value="" class="key" selected>さ</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <select name="flick-4">
+            <button>
+              <selectedcontent>た</selectedcontent>
+            </button>
+            <option value="た">た</option>
+            <option value="ち">ち</option>
+            <option value="つ">つ</option>
+            <option value="て">て</option>
+            <option value="と">と</option>
+            <option value="" class="key" selected>た</option>
+          </select>
+        </td>
+        <td>
+          <select name="flick-5">
+            <button>
+              <selectedcontent>な</selectedcontent>
+            </button>
+            <option value="な">な</option>
+            <option value="に">に</option>
+            <option value="ぬ">ぬ</option>
+            <option value="ね">ね</option>
+            <option value="の">の</option>
+            <option value="" class="key" selected>な</option>
+          </select>
+        </td>
+        <td>
+          <select name="flick-6">
+            <button>
+              <selectedcontent>は</selectedcontent>
+            </button>
+            <option value="は">は</option>
+            <option value="ひ">ひ</option>
+            <option value="ふ">ふ</option>
+            <option value="へ">へ</option>
+            <option value="ほ">ほ</option>
+            <option value="" class="key" selected>は</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <select name="flick-7">
+            <button>
+              <selectedcontent>ま</selectedcontent>
+            </button>
+            <option value="ま">ま</option>
+            <option value="み">み</option>
+            <option value="む">む</option>
+            <option value="め">め</option>
+            <option value="も">も</option>
+            <option value="" class="key" selected>ま</option>
+          </select>
+        </td>
+        <td>
+          <select name="flick-8">
+            <button>
+              <selectedcontent>や</selectedcontent>
+            </button>
+            <option value="や">や</option>
+            <option value=""></option>
+            <option value="ゆ">ゆ</option>
+            <option value=""></option>
+            <option value="よ">よ</option>
+            <option value="" class="key" selected>や</option>
+          </select>
+        </td>
+        <td>
+          <select name="flick-9">
+            <button>
+              <selectedcontent>ら</selectedcontent>
+            </button>
+            <option value="ら">ら</option>
+            <option value="り">り</option>
+            <option value="る">る</option>
+            <option value="れ">れ</option>
+            <option value="ろ">ろ</option>
+            <option value="" class="key" selected>ら</option>
+          </select>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+<script>
+  
+  const textarea = document.getElementById("flick");
+  const selects = document.querySelectorAll("select");
+
+  // change と click のどちらが先に来ても 1 文字だけ入力する。
+  //   マウスで違う文字 … change → click の順で両方飛ぶ
+  //   マウスで同じ文字 … click だけ（値が変わらないので change は飛ばない）
+  //   キーボードで確定 … change だけ（click は飛ばない）
+  //
+  // 同じ操作から続けて飛んできた 2 発目だけを時間で弾く。
+  // requestAnimationFrame や setTimeout でロックを外す方式だと、
+  // タブが非アクティブなときに解除が走らず入力が止まる。
+  let lastEmit = 0;
+
+  const emit = (select, char) => {
+    const now = Date.now();
+    if (!char || now - lastEmit < 80) return;
+    lastEmit = now;
+    textarea.value += char;
+    select.value = "";   // キー表示用のダミーに戻す
+  };
+
+  selects.forEach(select => {
+    // マウス操作用。同じ文字を続けて選んでも拾える
+    select.querySelectorAll("option").forEach(option => {
+      option.addEventListener("click", () => emit(select, option.value));
+    });
+    // キーボード操作用。Space で開いて矢印 + Enter で確定したとき
+    select.addEventListener("change", (event) => emit(select, event.target.value));
+  });
+  
+</script>
+
+</html>
