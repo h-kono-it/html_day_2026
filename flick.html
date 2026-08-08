@@ -64,13 +64,9 @@
     option:hover { background: #d8e4ff; }
     option::checkmark { display: none; }
 
-    /* キー表示専用のダミー。候補としては出さない。
-       これが選ばれている状態を「未入力」の基準にすることで、
-       同じ文字を続けて選んでも change / click が必ず飛ぶ */
-    option.key { display: none; }
-
     /* や行の配置合わせに置いた空 option。升目は残したいので visibility で消す */
     option:empty { visibility: hidden; pointer-events: none; }
+
 
     /* option の並び順がそのままフリックの向きになる（あ→い→う→え→お） */
     option:nth-of-type(1) { grid-area: center; }
@@ -97,7 +93,6 @@
             <option value="う">う</option>
             <option value="え">え</option>
             <option value="お">お</option>
-            <option value="" class="key" selected>あ</option>
           </select>
         </td>
         <td>
@@ -110,7 +105,6 @@
             <option value="く">く</option>
             <option value="け">け</option>
             <option value="こ">こ</option>
-            <option value="" class="key" selected>か</option>
           </select>
         </td>
         <td>
@@ -123,7 +117,6 @@
             <option value="す">す</option>
             <option value="せ">せ</option>
             <option value="そ">そ</option>
-            <option value="" class="key" selected>さ</option>
           </select>
         </td>
       </tr>
@@ -138,7 +131,6 @@
             <option value="つ">つ</option>
             <option value="て">て</option>
             <option value="と">と</option>
-            <option value="" class="key" selected>た</option>
           </select>
         </td>
         <td>
@@ -151,7 +143,6 @@
             <option value="ぬ">ぬ</option>
             <option value="ね">ね</option>
             <option value="の">の</option>
-            <option value="" class="key" selected>な</option>
           </select>
         </td>
         <td>
@@ -164,7 +155,6 @@
             <option value="ふ">ふ</option>
             <option value="へ">へ</option>
             <option value="ほ">ほ</option>
-            <option value="" class="key" selected>は</option>
           </select>
         </td>
       </tr>
@@ -179,7 +169,6 @@
             <option value="む">む</option>
             <option value="め">め</option>
             <option value="も">も</option>
-            <option value="" class="key" selected>ま</option>
           </select>
         </td>
         <td>
@@ -192,7 +181,6 @@
             <option value="ゆ">ゆ</option>
             <option value=""></option>
             <option value="よ">よ</option>
-            <option value="" class="key" selected>や</option>
           </select>
         </td>
         <td>
@@ -205,7 +193,6 @@
             <option value="る">る</option>
             <option value="れ">れ</option>
             <option value="ろ">ろ</option>
-            <option value="" class="key" selected>ら</option>
           </select>
         </td>
       </tr>
@@ -233,7 +220,7 @@
     if (!char || now - lastEmit < 80) return;
     lastEmit = now;
     textarea.value += char;
-    select.value = "";   // キー表示用のダミーに戻す
+    select.selectedIndex = 0;   // キーをあ段の表示に戻す
   };
 
   selects.forEach(select => {
